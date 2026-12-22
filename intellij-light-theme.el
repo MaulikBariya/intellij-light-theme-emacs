@@ -48,6 +48,8 @@
       (diff-add  "#E6F5E3") (diff-add-hi "#C3E8BC")
       (diff-del  "#FDE7E9") (diff-del-hi "#F7C3C9")
       (diff-chg  "#E8EEFC")
+      ;; difftastic.el matches these faces by foreground, so they must have one
+      (diff-add-fg "#22863A") (diff-del-fg "#B31D28")
       ;; mode line: unchanged blue from current setup
       (ml-bg "#335EA8") (ml-fg "#85CEEB") (ml-box "#1A2F54")
       (mli-bg "#9B9C97") (mli-fg "#F0F0EF") (mli-box "#4E4E4C"))
@@ -170,10 +172,10 @@
    `(diff-refine-removed ((t (:background ,diff-del-hi))))
    `(diff-header ((t (:background ,bg-alt))))
    `(diff-file-header ((t (:background ,bg-alt :weight bold))))
-   `(magit-diff-added ((t (:background ,diff-add :extend t))))
-   `(magit-diff-added-highlight ((t (:background ,diff-add-hi :extend t))))
-   `(magit-diff-removed ((t (:background ,diff-del :extend t))))
-   `(magit-diff-removed-highlight ((t (:background ,diff-del-hi :extend t))))
+   `(magit-diff-added ((t (:background ,diff-add :foreground ,diff-add-fg :extend t))))
+   `(magit-diff-added-highlight ((t (:background ,diff-add-hi :foreground ,diff-add-fg :extend t))))
+   `(magit-diff-removed ((t (:background ,diff-del :foreground ,diff-del-fg :extend t))))
+   `(magit-diff-removed-highlight ((t (:background ,diff-del-hi :foreground ,diff-del-fg :extend t))))
    `(magit-diff-context-highlight ((t (:background ,bg-alt :extend t))))
    `(magit-diff-hunk-heading ((t (:background ,border :foreground ,ln-cur :extend t))))
    `(magit-diff-hunk-heading-highlight ((t (:background ,popup-sel :foreground ,fg :extend t))))
